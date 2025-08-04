@@ -1,0 +1,106 @@
+<!-- Login Page -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
+      color: #1A237E;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    h1 {
+      text-align: center;
+      font-size: 3rem;
+      color: #3F51B5;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 3px rgba(63, 81, 181, 0.3);
+    }
+
+    /* Login Form */
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(63, 81, 181, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    form label {
+      font-weight: bold;
+      color: #3F51B5;
+      font-size: 1rem;
+    }
+
+    form input[type="email"],
+    form input[type="password"] {
+      padding: 0.8rem;
+      font-size: 1rem;
+      border: 2px solid #C5CAE9;
+      border-radius: 10px;
+      background-color: #F3F4F6;
+      transition: 0.3s ease;
+    }
+
+    form input:focus {
+      border-color: #3F51B5;
+      background-color: #E8EAF6;
+      outline: none;
+    }
+
+    form button {
+      padding: 0.8rem;
+      font-size: 1rem;
+      background: linear-gradient(to right, #3F51B5, #5C6BC0);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    form button:hover {
+      background: linear-gradient(to right, #5C6BC0, #303F9F);
+      transform: scale(1.05);
+    }
+  </style>
+
+</head>
+
+<body>
+  <h1>Login</h1>
+
+  <form action="/user/login" method="post">
+
+    <label for="email">Your Email : </label>
+    <input name="email" type="email" required placeholder="example@gmail.com">
+
+    <label for="password">Your Password : </label>
+    <input name="password" type="password" required placeholder="">
+    <!-- pass name assign in schema as key -->
+
+    <button type="submit">Login</button>
+  </form>
+</body>
+
+</html>

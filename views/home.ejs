@@ -1,0 +1,199 @@
+<!-- ejs files : html files  -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
+      color: #1A237E;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    h1 {
+      text-align: center;
+      font-size: 3rem;
+      color: #3F51B5;
+      margin-bottom: 1.5rem;
+      text-shadow: 1px 1px 4px rgba(63, 81, 181, 0.3);
+    }
+
+    /* Short URL Display */
+    #shortId p {
+      max-width: 650px;
+      margin: 1.2rem auto;
+      padding: 1rem;
+      background: #E3F2FD;
+      border-left: 5px solid #3F51B5;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      color: #1A237E;
+      box-shadow: 0 4px 10px rgba(63, 81, 181, 0.15);
+    }
+
+    /* Form */
+    #form {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 12px 25px rgba(63, 81, 181, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #form label {
+      font-weight: bold;
+      font-size: 1rem;
+      color: #3F51B5;
+    }
+
+    #form input[type="text"],
+    #form input[type="email"],
+    #form input[type="password"] {
+      padding: 0.8rem;
+      font-size: 1rem;
+      border: 2px solid #C5CAE9;
+      border-radius: 10px;
+      background-color: #F3F4F6;
+      transition: 0.3s ease;
+    }
+
+    #form input:focus {
+      border-color: #3F51B5;
+      background-color: #E8EAF6;
+      outline: none;
+    }
+
+    #form button {
+      padding: 0.8rem;
+      font-size: 1rem;
+      background: linear-gradient(to right, #3F51B5, #5C6BC0);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #form button:hover {
+      background: linear-gradient(to right, #5C6BC0, #303F9F);
+      transform: scale(1.05);
+    }
+
+    /* Analytics */
+    #analytics {
+      max-width: 900px;
+      margin: 3rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(63, 81, 181, 0.15);
+    }
+
+    #analytics h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #3F51B5;
+      text-align: center;
+    }
+
+    /* Table */
+    #table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    #table th,
+    #table td {
+      padding: 0.85rem;
+      text-align: center;
+      border: 1px solid #C5CAE9;
+    }
+
+    #table thead {
+      background-color: #3F51B5;
+      color: #FFFFFF;
+    }
+
+    #table tr:nth-child(even) {
+      background-color: #E8EAF6;
+    }
+
+    #table tr:hover {
+      background-color: #D1C4E9;
+      transition: background-color 0.3s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>URL_Shortener</h1>
+
+  <!-- Shortened URLS [locals : backend data] -->
+  <div id="shortId">
+    <% if (locals.id) { %>
+      <p>Shortened URL : http://localhost:8000/<%= id %>
+      </p>
+      <% } %>
+  </div>
+
+  <!-- make new short URL [action: route for method : post route to submit from]-->
+  <form method="POST" action="/url" id="form">
+    <label>Enter Your Original Url : </label>
+    <input type="text" name="url" placeholder="https://example.com" required />
+    <button type="submit">Generate</button>
+  </form>
+
+  <!-- Analytics Table -->
+  <div id="analytics">
+    <p>
+    <h3>URL_Shortener Analytics</h3>
+    </p>
+    <% if (locals.urls) { %>
+      <table id="table">
+        <thead>
+          <th>S No.</th>
+          <th>ShortId</th>
+          <th>URL</th>
+          <th>Clicks</th>
+        </thead>
+        <tbody>
+          <% urls.forEach((url, index)=> { %>
+            <tr>
+              <td>
+                <%= index+1 %>
+              </td>
+              <td>
+                <%= url.shortId %>
+              </td>
+              <td>
+                <%= url.redirectURL %>
+              </td>
+              <td>
+                <%= url.visitHistory.length %>
+              </td>
+            </tr>
+            <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+  </div>
+</body>
+
+</html>
